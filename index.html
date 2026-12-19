@@ -4,336 +4,207 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NAIL STUDIO</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>NAIL STUDIO — Искусство красивых ногтей</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
+:root{--cream:#f7f3eb;--dark:#30251e;--gold:#b49363;--muted:#84796d}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:#fbf8f5;color:#443b39;font-family:Manrope,sans-serif}
-header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;background:#fffaf7;position:sticky;top:0;z-index:5}
-.logo{font:600 25px 'Playfair Display';letter-spacing:2px;color:#8f6262}
-nav a{margin-left:17px;text-decoration:none;color:#665654;font-size:13px}
-.hero{text-align:center;padding:95px 20px 105px;background:linear-gradient(120deg,#f3e5e0,#f9f2ed)}
-.hero h1{font:600 58px 'Playfair Display';margin:0;color:#795858}
-.hero p{max-width:520px;margin:20px auto;color:#806d68;line-height:1.8}
-.btn{display:inline-block;background:#a47777;color:white;padding:15px 28px;border-radius:6px;text-decoration:none;border:0;font:700 13px Manrope;cursor:pointer;transition:.25s}
-.btn:hover{background:#875e5e}
-.section{padding:75px 7%;text-align:center}
-.section-title{font:600 38px 'Playfair Display';color:#795858;margin:0 0 12px}
-.subtitle{color:#927e78;font-size:13px;margin-bottom:35px}
-.services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1000px;margin:auto}
-.service{background:white;padding:30px 20px;border-radius:10px;border:1px solid #f0e5e1}
-.symbol{font-size:30px}
-.service h3{font:600 22px 'Playfair Display';color:#795858}
-.service p{font-size:13px;color:#927e78;line-height:1.7}
-.price{font-weight:700;color:#9b7070;font-size:18px}
-.booking{background:#f4eae5}
-.form{max-width:570px;margin:auto;background:white;padding:35px;border-radius:12px;text-align:left}
-label{display:block;font-size:12px;font-weight:700;margin:17px 0 7px;color:#715d59}
-input,select,textarea{width:100%;padding:14px;border:1px solid #eadbd5;border-radius:6px;background:#fffdfc;font:14px Manrope;color:#443b39}
-textarea{resize:vertical;min-height:100px}
-.form button,.review-form button{width:100%;margin-top:22px}
-.action-btn{background:#d9c4c1;color:white;border:0;cursor:not-allowed;opacity:.85;transition:.25s}
-.action-btn.ready{background:#a47777;cursor:pointer;opacity:1;box-shadow:0 5px 15px #a4777730}
-.message{font-size:13px;text-align:center;margin-top:15px;color:#8c6969;line-height:1.7}
-.success{display:none;max-width:570px;margin:25px auto 0;background:white;border-radius:12px;padding:35px;text-align:center;border:1px solid #e8d8d1}
-.success.show{display:block;animation:appear .35s ease}
-.check{width:65px;height:65px;border-radius:50%;background:#edf5ed;color:#628c67;font-size:38px;display:grid;place-items:center;margin:0 auto 18px}
-.success h3{font:600 27px 'Playfair Display';color:#795858;margin:0 0 10px}
-.success p{font-size:13px;color:#806d68;line-height:1.8}
-@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1000px;margin:35px auto}
-.review{background:white;border:1px solid #f0e5e1;padding:25px;border-radius:10px;text-align:left}
-.review h3{font:600 19px 'Playfair Display';color:#795858;margin:0 0 8px}
-.stars{color:#b88a72;letter-spacing:3px}
-.review p{font-size:13px;line-height:1.8;color:#806d68}
-.review-form{max-width:570px;margin:35px auto 0;background:#fff;padding:30px;border-radius:12px;text-align:left}
-.faq{max-width:750px;margin:35px auto 0;text-align:left}
-.faq details{background:white;border:1px solid #f0e5e1;border-radius:9px;padding:20px 23px;margin-bottom:13px}
-.faq summary{cursor:pointer;font-weight:700;font-size:14px;color:#715d59}
-.faq details p{margin:15px 0 0;font-size:13px;line-height:1.8;color:#806c68}
-.info{background:#f4eae5}
-.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:900px;margin:35px auto}
-.info-card{background:white;padding:25px;border-radius:10px}
-.info-card h3{font:600 20px 'Playfair Display';color:#795858}
-.info-card p{font-size:13px;line-height:1.8;color:#806d68}
-footer{text-align:center;padding:30px;background:#735858;color:#fff4ef;font-size:12px}
-@media(max-width:650px){
-header{padding:18px 5%;flex-wrap:wrap;gap:12px}
-nav a{margin-left:9px;font-size:11px}
-.hero{padding:75px 18px}
-.hero h1{font-size:43px}
-.section{padding:55px 5%}
-.section-title{font-size:31px}
-.services,.reviews,.info-grid{grid-template-columns:1fr}
-.form,.review-form{padding:23px}
+body{margin:0;background:var(--cream);color:var(--dark);font-family:Manrope,sans-serif}
+header{height:82px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ded5c7;background:#f7f3ebee;position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}
+.logo{font:600 27px 'Cormorant Garamond';letter-spacing:4px}
+nav{display:flex;gap:27px}
+nav a{font-size:11px;letter-spacing:1px;text-decoration:none;color:var(--dark);text-transform:uppercase}
+.hero{min-height:650px;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:65px 8%;gap:55px}
+.eyebrow{color:var(--gold);letter-spacing:4px;font-size:10px;text-transform:uppercase}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:500}
+h1{font-size:clamp(54px,7vw,91px);line-height:.95;margin:25px 0}
+.hero p{color:var(--muted);line-height:1.9;font-size:14px;max-width:400px}
+.btn{display:inline-block;background:var(--dark);color:white;padding:17px 30px;text-decoration:none;font-size:11px;letter-spacing:2px;text-transform:uppercase;border:0;cursor:pointer;transition:.3s}
+.btn:hover{background:var(--gold);transform:translateY(-3px)}
+.hero-image{height:550px;position:relative}
+.hero-image img{width:100%;height:100%;object-fit:cover}
+.hero-image:after{content:"";position:absolute;inset:15px;border:1px solid #ffffff80;pointer-events:none}
+section{padding:95px 8%}
+.section-title{text-align:center;margin-bottom:50px}
+.section-title h2{font-size:55px;margin:12px 0}
+.section-title p{color:var(--muted);font-size:13px}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.service{padding:35px 28px;border:1px solid #ded5c7;background:#faf8f3;transition:.3s}
+.service:hover{transform:translateY(-7px);box-shadow:0 15px 35px #49351b12}
+.service h3{font-size:30px;margin:15px 0}
+.service p{font-size:12px;line-height:1.8;color:var(--muted)}
+.price{font:500 27px 'Cormorant Garamond';color:var(--gold)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.gallery img{width:100%;height:340px;object-fit:cover;transition:.5s}
+.gallery img:hover{transform:scale(1.025)}
+.booking{background:#eae3d7}
+.booking-wrap{max-width:650px;margin:auto;background:#f9f6f0;padding:45px}
+form{display:grid;gap:15px}
+input,select,textarea{width:100%;padding:16px;background:transparent;border:1px solid #d9cdbd;font:13px Manrope;color:var(--dark);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+button:disabled{opacity:.35;cursor:not-allowed}
+.success{display:none;text-align:center;padding:30px}
+.success h3{font-size:38px}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.review{padding:30px;border:1px solid #ded5c7;background:#faf8f3}
+.review p{font-size:13px;line-height:1.8;color:var(--muted)}
+.stars{color:var(--gold);letter-spacing:4px}
+.review-form{max-width:600px;margin:45px auto 0;display:grid;gap:12px}
+.faq{max-width:750px;margin:auto}
+details{border-bottom:1px solid #ded5c7;padding:20px 0}
+summary{cursor:pointer;font:25px 'Cormorant Garamond'}
+details p{font-size:13px;color:var(--muted);line-height:1.8}
+.contact{text-align:center;background:var(--dark);color:var(--cream)}
+.contact p{color:#c8b9a7;font-size:13px;line-height:2}
+footer{text-align:center;padding:25px;font-size:10px;letter-spacing:2px;color:var(--muted)}
+.reveal{animation:appear .9s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:750px){
+header{padding:0 5%;height:70px}nav{gap:10px}nav a{font-size:9px}.logo{font-size:22px}
+.hero{grid-template-columns:1fr;padding:45px 7%;gap:30px}.hero-image{height:420px}
+section{padding:70px 7%}.services,.reviews,.gallery{grid-template-columns:1fr}
+.gallery img{height:320px}.booking-wrap{padding:25px}
 }
 </style>
 </head>
 <body>
-
 <header>
 <div class="logo">NAIL STUDIO</div>
 <nav>
 <a href="#services">Услуги</a>
+<a href="#gallery">Галерея</a>
 <a href="#booking">Запись</a>
-<a href="#reviews">Отзывы</a>
-<a href="#faq">FAQ</a>
 </nav>
 </header>
 
-<section class="hero">
-<h1>Красота в деталях</h1>
-<p>Добро пожаловать в NAIL STUDIO — пространство красоты, уюта и заботы о ваших руках.</p>
+<main>
+<div class="hero">
+<div class="reveal">
+<div class="eyebrow">Beauty · Elegance · Care</div>
+<h1>Красота<br>в каждой<br><i>детали.</i></h1>
+<p>Изысканный маникюр, внимание к деталям и атмосфера, в которую хочется возвращаться.</p>
 <a class="btn" href="#booking">Записаться</a>
-</section>
+</div>
+<div class="hero-image">
+<img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=1100&q=85" alt="Элегантный маникюр">
+</div>
+</div>
 
-<section class="section" id="services">
-<h2 class="section-title">Наши услуги</h2>
-<p class="subtitle">Подчеркнём вашу индивидуальность</p>
+<section id="services">
+<div class="section-title">
+<div class="eyebrow">Our services</div>
+<h2>Наши услуги</h2>
+<p>Уход, эстетика и безупречный результат.</p>
+</div>
 <div class="services">
-<div class="service">
-<div class="symbol">♡</div>
-<h3>Маникюр</h3>
-<p>Аккуратная обработка ногтей и уход за руками.</p>
-<div class="price">1 000 ₽</div>
-</div>
-<div class="service">
-<div class="symbol">✧</div>
-<h3>Маникюр + покрытие</h3>
-<p>Идеальная форма и красивое стойкое покрытие.</p>
-<div class="price">1 800 ₽</div>
-</div>
-<div class="service">
-<div class="symbol">✿</div>
-<h3>Дизайн ногтей</h3>
-<p>Нежный или яркий дизайн на ваш вкус.</p>
-<div class="price">2 200 ₽</div>
-</div>
+<div class="service"><div class="eyebrow">01 / Classic</div><h3>Маникюр</h3><p>Аккуратная обработка ногтей и уход за руками.</p><div class="price">1 000 ₽</div></div>
+<div class="service"><div class="eyebrow">02 / Signature</div><h3>Маникюр + покрытие</h3><p>Идеальная форма, бережный уход и стойкое покрытие.</p><div class="price">1 800 ₽</div></div>
+<div class="service"><div class="eyebrow">03 / Art</div><h3>Дизайн ногтей</h3><p>Индивидуальный дизайн для вашего особенного образа.</p><div class="price">2 200 ₽</div></div>
 </div>
 </section>
 
-<section class="section booking" id="booking">
-<h2 class="section-title">Онлайн-запись</h2>
-<p class="subtitle">Выберите удобное время для себя</p>
-<form class="form" id="bookingForm">
-<label>Ваше имя</label>
-<input id="name" required placeholder="Как вас зовут?">
-<label>Номер телефона</label>
-<input id="phone" type="tel" required placeholder="+7 (___) ___-__-__">
-<label>Услуга</label>
+<section id="gallery">
+<div class="section-title"><div class="eyebrow">Inspiration</div><h2>Галерея красоты</h2></div>
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=700&q=85" alt="Маникюр">
+<img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=700&q=85" alt="Нежный маникюр">
+<img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=700&q=85" alt="Дизайн ногтей">
+</div>
+</section>
+
+<section class="booking" id="booking">
+<div class="section-title"><div class="eyebrow">Appointment</div><h2>Время для себя</h2><p>Оставьте заявку, и мы будем рады вас видеть.</p></div>
+<div class="booking-wrap">
+<form id="bookingForm">
+<input id="name" placeholder="Ваше имя" required>
+<input id="phone" type="tel" placeholder="Номер телефона" required>
 <select id="service" required>
 <option value="">Выберите услугу</option>
 <option>Маникюр — 1 000 ₽</option>
 <option>Маникюр + покрытие — 1 800 ₽</option>
 <option>Дизайн ногтей — 2 200 ₽</option>
 </select>
-<label>Дата</label>
 <input id="date" type="date" required>
-<label>Время</label>
 <select id="time" required>
-<option value="">Выберите время</option>
-<option>10:00</option><option>11:00</option>
-<option>12:00</option><option>13:00</option>
-<option>14:00</option><option>15:00</option>
-<option>16:00</option><option>17:00</option>
-<option>18:00</option>
+<option value="">Удобное время</option>
+<option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>18:00</option>
 </select>
-<button class="btn action-btn" id="bookingBtn" disabled>Заполните все поля</button>
-<p class="message" id="bookingMessage"></p>
+<button class="btn" id="bookingButton" disabled>Оставить заявку</button>
 </form>
-
-<div class="success" id="bookingSuccess">
-<div class="check">✓</div>
-<h3>Вы успешно записались!</h3>
-<p id="successDetails"></p>
-<p>Спасибо, что выбрали NAIL STUDIO ♡</p>
+<div class="success" id="success"><div style="font-size:45px;color:#b49363">✓</div><h3>Вы записаны!</h3><p id="successText"></p><button class="btn" onclick="location.reload()">Вернуться</button></div>
 </div>
 </section>
 
-<!-- ОТЗЫВЫ ИДУТ ПЕРЕД FAQ -->
-<section class="section" id="reviews">
-<h2 class="section-title">Отзывы клиентов</h2>
-<p class="subtitle">Нам приятно, когда вы делитесь впечатлениями</p>
+<section id="reviews">
+<div class="section-title"><div class="eyebrow">Testimonials</div><h2>Отзывы гостей</h2></div>
 <div class="reviews" id="reviewsList">
-<div class="review">
-<h3>Анна</h3><div class="stars">★★★★★</div>
-<p>Очень уютная атмосфера! Маникюр получился именно таким, каким я хотела.</p>
+<div class="review"><div class="stars">★★★★★</div><h3>Анна</h3><p>Очень уютная атмосфера и невероятно аккуратная работа. Обязательно вернусь!</p></div>
+<div class="review"><div class="stars">★★★★★</div><h3>Мария</h3><p>Всё очень красиво, нежно и со вкусом. Именно то, что я искала.</p></div>
+<div class="review"><div class="stars">★★★★★</div><h3>Екатерина</h3><p>Приятный сервис и прекрасный результат. Осталась в восторге!</p></div>
 </div>
-<div class="review">
-<h3>Мария</h3><div class="stars">★★★★★</div>
-<p>Всё аккуратно и красиво. Обязательно вернусь ещё раз!</p>
+<div class="review-form">
+<h3 style="font-size:30px">Оставить отзыв</h3>
+<input id="reviewName" placeholder="Ваше имя">
+<textarea id="reviewText" rows="3" placeholder="Поделитесь впечатлениями"></textarea>
+<button class="btn" id="reviewButton" disabled onclick="addReview()">Опубликовать отзыв</button>
 </div>
-<div class="review">
-<h3>Екатерина</h3><div class="stars">★★★★★</div>
-<p>Прекрасный сервис, приятная обстановка и отличный результат.</p>
-</div>
-</div>
-
-<form class="review-form" id="reviewForm">
-<h2 class="section-title" style="font-size:27px">Оставить отзыв</h2>
-<label>Ваше имя</label>
-<input id="reviewName" required placeholder="Введите имя">
-<label>Ваша оценка</label>
-<select id="rating" required>
-<option value="">Выберите оценку</option>
-<option value="5">★★★★★ — Отлично</option>
-<option value="4">★★★★☆ — Хорошо</option>
-<option value="3">★★★☆☆ — Нормально</option>
-<option value="2">★★☆☆☆ — Плохо</option>
-<option value="1">★☆☆☆☆ — Очень плохо</option>
-</select>
-<label>Ваш отзыв</label>
-<textarea id="reviewText" required minlength="5" placeholder="Поделитесь впечатлениями..."></textarea>
-<button class="btn action-btn" id="reviewBtn" disabled>Заполните все поля</button>
-<p class="message" id="reviewMessage"></p>
-</form>
 </section>
 
-<section class="section" id="faq">
-<h2 class="section-title">Часто задаваемые вопросы</h2>
-<p class="subtitle">Всё, что вы хотели узнать</p>
+<section id="faq">
+<div class="section-title"><div class="eyebrow">Questions</div><h2>Частые вопросы</h2></div>
 <div class="faq">
-<details>
-<summary>Сколько займёт процедура?</summary>
-<p>В среднем маникюр занимает от 1 до 2 часов. Точное время зависит от выбранной услуги и сложности дизайна.</p>
-</details>
-<details>
-<summary>Можно ли приходить с детьми?</summary>
-<p>Конечно! Мы будем рады вам и вашим детям. Главное, чтобы ребёнку было комфортно во время процедуры.</p>
-</details>
-<details>
-<summary>Нужно ли заранее записываться?</summary>
-<p>Рекомендуем записываться заранее, чтобы выбрать наиболее удобное для вас время.</p>
-</details>
+<details><summary>Сколько длится процедура?</summary><p>В среднем от 1 до 2 часов, в зависимости от выбранной услуги.</p></details>
+<details><summary>Можно ли прийти с детьми?</summary><p>Да, если ребёнку будет комфортно находиться в салоне.</p></details>
+<details><summary>Нужно ли записываться заранее?</summary><p>Рекомендуем записываться заранее, чтобы выбрать удобное время.</p></details>
 </div>
 </section>
 
-<section class="section info">
-<h2 class="section-title">Мы ждём вас</h2>
-<p class="subtitle">Будем рады видеть вас в нашей студии</p>
-<div class="info-grid">
-<div class="info-card">
-<h3>Адрес</h3>
-<p>Москва, ул. Лавандовая, 12<br>Демо-адрес</p>
-</div>
-<div class="info-card">
-<h3>График работы</h3>
-<p>Пн — Сб: 10:00–19:00<br>Вс: выходной</p>
-</div>
-<div class="info-card">
-<h3>Контакты</h3>
-<p>+7 (900) 000-00-00<br>Демо-номер</p>
-</div>
-</div>
+<section class="contact">
+<div class="eyebrow">Find us</div>
+<h2 style="font-size:55px">Будем рады встрече</h2>
+<p>Москва, ул. Лавандовая, 12<br>+7 (900) 000-00-00<br>Пн–Сб: 10:00–19:00<br>Воскресенье: выходной</p>
 </section>
-
-<footer>
-NAIL STUDIO © 2026<br><br>Красота начинается с заботы о себе
-</footer>
+</main>
+<footer>NAIL STUDIO · BEAUTY IN EVERY DETAIL · DEMO WEBSITE</footer>
 
 <script>
-const bookingForm=document.getElementById('bookingForm');
-const bookingBtn=document.getElementById('bookingBtn');
-const bookingFields=bookingForm.querySelectorAll('input,select');
+const fields=['name','phone','service','date','time'];
+const bookingButton=document.getElementById('bookingButton');
+function checkBooking(){bookingButton.disabled=!fields.every(id=>document.getElementById(id).value.trim());}
+fields.forEach(id=>document.getElementById(id).addEventListener('input',checkBooking));
+document.getElementById('date').min=new Date().toISOString().split('T')[0];
 
-function updateBookingButton(){
-const valid=bookingForm.checkValidity();
-bookingBtn.disabled=!valid;
-bookingBtn.classList.toggle('ready',valid);
-bookingBtn.textContent=valid?'Оставить заявку':'Заполните все поля';
-}
-
-bookingFields.forEach(el=>{
-el.addEventListener('input',updateBookingButton);
-el.addEventListener('change',updateBookingButton);
-});
-
-bookingForm.addEventListener('submit',function(e){
+document.getElementById('bookingForm').addEventListener('submit',function(e){
 e.preventDefault();
-if(!bookingForm.checkValidity())return;
-
 const name=document.getElementById('name').value;
-const phone=document.getElementById('phone').value;
 const service=document.getElementById('service').value;
 const date=document.getElementById('date').value;
 const time=document.getElementById('time').value;
-
-document.getElementById('successDetails').textContent=
-name+', ваша демонстрационная заявка: '+service+
-'. Дата: '+date+'. Время: '+time+
-'. Телефон: '+phone+'.';
-
-bookingForm.style.display='none';
-document.getElementById('bookingSuccess').classList.add('show');
+this.style.display='none';
+document.getElementById('successText').textContent=name+', ваша демонстрационная заявка: '+service+', '+date+' в '+time+'.';
+document.getElementById('success').style.display='block';
 });
 
-const reviewForm=document.getElementById('reviewForm');
-const reviewBtn=document.getElementById('reviewBtn');
-const reviewFields=reviewForm.querySelectorAll('input,select,textarea');
-
-function updateReviewButton(){
-const valid=reviewForm.checkValidity();
-reviewBtn.disabled=!valid;
-reviewBtn.classList.toggle('ready',valid);
-reviewBtn.textContent=valid?'Опубликовать отзыв':'Заполните все поля';
-}
-
-reviewFields.forEach(el=>{
-el.addEventListener('input',updateReviewButton);
-el.addEventListener('change',updateReviewButton);
-});
-
-function addReviewToPage(review){
+const reviewName=document.getElementById('reviewName');
+const reviewText=document.getElementById('reviewText');
+const reviewButton=document.getElementById('reviewButton');
+function checkReview(){reviewButton.disabled=!(reviewName.value.trim()&&reviewText.value.trim());}
+reviewName.addEventListener('input',checkReview);
+reviewText.addEventListener('input',checkReview);
+function addReview(){
+const name=reviewName.value.trim();
+const text=reviewText.value.trim();
+if(!name||!text)return;
 const card=document.createElement('div');
 card.className='review';
-const heading=document.createElement('h3');
-heading.textContent=review.name;
-const stars=document.createElement('div');
-stars.className='stars';
-stars.textContent='★'.repeat(review.rating)+'☆'.repeat(5-review.rating);
-const paragraph=document.createElement('p');
-paragraph.textContent=review.text;
-card.append(heading,stars,paragraph);
-document.getElementById('reviewsList').appendChild(card);
+const stars=document.createElement('div');stars.className='stars';stars.textContent='★★★★★';
+const title=document.createElement('h3');title.textContent=name;
+const paragraph=document.createElement('p');paragraph.textContent=text;
+card.append(stars,title,paragraph);
+document.getElementById('reviewsList').append(card);
+reviewName.value='';reviewText.value='';checkReview();
 }
-
-function loadReviews(){
-try{
-const saved=JSON.parse(localStorage.getItem('nailStudioReviews')||'[]');
-saved.forEach(addReviewToPage);
-}catch(e){}
-}
-
-reviewForm.addEventListener('submit',function(e){
-e.preventDefault();
-if(!reviewForm.checkValidity())return;
-
-const review={
-name:document.getElementById('reviewName').value.trim(),
-rating:Number(document.getElementById('rating').value),
-text:document.getElementById('reviewText').value.trim()
-};
-
-if(!review.name||!review.text)return;
-
-addReviewToPage(review);
-try{
-const saved=JSON.parse(localStorage.getItem('nailStudioReviews')||'[]');
-saved.push(review);
-localStorage.setItem('nailStudioReviews',JSON.stringify(saved));
-}catch(e){}
-
-document.getElementById('reviewMessage').textContent='Спасибо за ваш отзыв!';
-reviewForm.reset();
-updateReviewButton();
-});
-
-const today=new Date();
-const localDate=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().split('T')[0];
-document.getElementById('date').min=localDate;
-
-loadReviews();
 </script>
 </body>
 </html>
