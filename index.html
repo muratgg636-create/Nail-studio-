@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAIL STUDIO — Маникюр</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fbf6f3;color:#493b3b;font-family:Manrope,sans-serif}
+header{padding:24px 8%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:22px;letter-spacing:4px;font-weight:700}
+.hero{text-align:center;padding:75px 20px 85px;background:#f3e5e2}
+.hero small{letter-spacing:4px;color:#a47777}
+h1{font:700 clamp(38px,8vw,68px) 'Playfair Display',serif;margin:20px 0}
+.hero p{color:#806c6c}
+.section{padding:65px 8%;text-align:center}
+h2{font:600 36px 'Playfair Display',serif}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:35px}
+.service{background:white;padding:28px 18px;border-radius:15px}
+.service h3{font:600 22px 'Playfair Display',serif}
+.price{color:#a47777;font-size:20px;font-weight:700}
+.booking{max-width:520px;margin:auto;text-align:left;background:white;padding:30px;border-radius:16px}
+label{display:block;margin:15px 0 7px;font-size:14px}
+input,select{width:100%;padding:14px;border:1px solid #e6d6d2;border-radius:8px;background:#fff;font:inherit;color:#493b3b}
+button{width:100%;margin-top:24px;padding:16px;border:0;border-radius:8px;background:#a47777;color:white;font:700 15px Manrope;cursor:pointer}
+button:hover{background:#865e5e}
+#success{display:none;text-align:center;padding:25px}
+footer{text-align:center;padding:30px;color:#927e7e;font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="logo">NAIL STUDIO</div><div>BEAUTY CARE</div></header>
+<section class="hero">
+<small>BEAUTY • CARE • STYLE</small>
+<h1>Ваша красота —<br>наша забота</h1>
+<p>Идеальный маникюр начинается здесь.</p>
+</section>
+<section class="section">
+<h2>Наши услуги</h2>
+<div class="services">
+<div class="service"><h3>Маникюр</h3><p>Аккуратный уход за ногтями</p><div class="price">1 000 ₽</div></div>
+<div class="service"><h3>Маникюр + покрытие</h3><p>Стойкое покрытие и идеальная форма</p><div class="price">1 800 ₽</div></div>
+<div class="service"><h3>Дизайн ногтей</h3><p>Красивый дизайн на ваш вкус</p><div class="price">2 200 ₽</div></div>
+</div>
+</section>
+<section class="section" style="background:#f3e5e2">
+<h2>Запись онлайн</h2>
+<form class="booking" id="bookingForm">
+<label>Ваше имя</label><input id="name" required placeholder="Как к вам обращаться?">
+<label>Телефон</label><input id="phone" type="tel" required placeholder="+7 (___) ___-__-__">
+<label>Услуга</label>
+<select id="service" required>
+<option value="">Выберите услугу</option>
+<option>Маникюр — 1 000 ₽</option>
+<option>Маникюр + покрытие — 1 800 ₽</option>
+<option>Дизайн ногтей — 2 200 ₽</option>
+</select>
+<label>Дата</label><input id="date" type="date" required>
+<label>Время</label>
+<select id="time" required>
+<option value="">Выберите время</option>
+<option>10:00</option><option>11:00</option><option>12:00</option>
+<option>13:00</option><option>14:00</option><option>15:00</option>
+<option>16:00</option><option>17:00</option><option>18:00</option>
+</select>
+<button type="submit">Оставить заявку</button>
+</form>
+<div id="success"><h2>Спасибо за заявку!</h2><p id="confirmation"></p></div>
+</section>
+<footer>NAIL STUDIO · BEAUTY CARE · STYLE</footer>
+<script>
+const dateInput=document.getElementById("date");
+const today=new Date();
+const localToday=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().split("T")[0];
+dateInput.min=localToday;
+document.getElementById("bookingForm").addEventListener("submit",function(e){
+e.preventDefault();
+const name=document.getElementById("name").value;
+const service=document.getElementById("service").value;
+const date=dateInput.value;
+const time=document.getElementById("time").value;
+document.getElementById("confirmation").textContent=name+", ваша заявка на «"+service+"» на "+date+" в "+time+" подготовлена!";
+this.style.display="none";
+document.getElementById("success").style.display="block";
+});
+</script>
+</body>
+</html>
