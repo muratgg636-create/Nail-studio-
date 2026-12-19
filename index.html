@@ -4,207 +4,763 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NAIL STUDIO — Искусство красивых ногтей</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>NAIL STUDIO — Beauty in every detail</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
-:root{--cream:#f7f3eb;--dark:#30251e;--gold:#b49363;--muted:#84796d}
+:root{
+--cream:#f7f3eb;
+--light:#fcfaf6;
+--dark:#30251e;
+--gold:#b49363;
+--muted:#84796d;
+--line:#ded5c7;
+}
+
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--cream);color:var(--dark);font-family:Manrope,sans-serif}
-header{height:82px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ded5c7;background:#f7f3ebee;position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}
-.logo{font:600 27px 'Cormorant Garamond';letter-spacing:4px}
-nav{display:flex;gap:27px}
-nav a{font-size:11px;letter-spacing:1px;text-decoration:none;color:var(--dark);text-transform:uppercase}
-.hero{min-height:650px;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:65px 8%;gap:55px}
-.eyebrow{color:var(--gold);letter-spacing:4px;font-size:10px;text-transform:uppercase}
-h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:500}
-h1{font-size:clamp(54px,7vw,91px);line-height:.95;margin:25px 0}
-.hero p{color:var(--muted);line-height:1.9;font-size:14px;max-width:400px}
-.btn{display:inline-block;background:var(--dark);color:white;padding:17px 30px;text-decoration:none;font-size:11px;letter-spacing:2px;text-transform:uppercase;border:0;cursor:pointer;transition:.3s}
-.btn:hover{background:var(--gold);transform:translateY(-3px)}
-.hero-image{height:550px;position:relative}
-.hero-image img{width:100%;height:100%;object-fit:cover}
-.hero-image:after{content:"";position:absolute;inset:15px;border:1px solid #ffffff80;pointer-events:none}
+body{
+margin:0;
+background:var(--cream);
+color:var(--dark);
+font-family:Manrope,sans-serif;
+}
+
+header{
+height:82px;
+padding:0 7%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid var(--line);
+background:#f7f3ebee;
+position:sticky;
+top:0;
+z-index:20;
+backdrop-filter:blur(14px);
+}
+
+.logo{
+font:600 27px 'Cormorant Garamond',serif;
+letter-spacing:4px;
+}
+
+nav{display:flex;gap:26px}
+nav a{
+font-size:10px;
+letter-spacing:1.5px;
+text-decoration:none;
+color:var(--dark);
+text-transform:uppercase;
+transition:.3s;
+}
+nav a:hover{color:var(--gold)}
+
+.hero{
+min-height:660px;
+display:grid;
+grid-template-columns:1fr 1fr;
+align-items:center;
+padding:65px 8%;
+gap:55px;
+}
+
+.eyebrow{
+color:var(--gold);
+letter-spacing:4px;
+font-size:10px;
+text-transform:uppercase;
+}
+
+h1,h2,h3{
+font-family:'Cormorant Garamond',serif;
+font-weight:500;
+}
+
+h1{
+font-size:clamp(58px,7vw,95px);
+line-height:.91;
+margin:25px 0;
+}
+
+.hero p{
+color:var(--muted);
+line-height:2;
+font-size:13px;
+max-width:400px;
+margin-bottom:30px;
+}
+
+.btn{
+display:inline-block;
+background:var(--dark);
+color:white;
+padding:17px 30px;
+text-decoration:none;
+font-size:10px;
+letter-spacing:2px;
+text-transform:uppercase;
+border:0;
+cursor:pointer;
+transition:.3s;
+}
+
+.btn:hover{
+background:var(--gold);
+transform:translateY(-3px);
+}
+
+.btn:disabled{
+opacity:.35;
+cursor:not-allowed;
+transform:none;
+}
+
+.hero-image{
+height:550px;
+position:relative;
+overflow:hidden;
+}
+
+.hero-image img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:transform 1s;
+}
+
+.hero-image:hover img{transform:scale(1.035)}
+
+.hero-image:after{
+content:"";
+position:absolute;
+inset:15px;
+border:1px solid #ffffff90;
+pointer-events:none;
+}
+
 section{padding:95px 8%}
-.section-title{text-align:center;margin-bottom:50px}
-.section-title h2{font-size:55px;margin:12px 0}
-.section-title p{color:var(--muted);font-size:13px}
-.services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.service{padding:35px 28px;border:1px solid #ded5c7;background:#faf8f3;transition:.3s}
-.service:hover{transform:translateY(-7px);box-shadow:0 15px 35px #49351b12}
-.service h3{font-size:30px;margin:15px 0}
-.service p{font-size:12px;line-height:1.8;color:var(--muted)}
-.price{font:500 27px 'Cormorant Garamond';color:var(--gold)}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.gallery img{width:100%;height:340px;object-fit:cover;transition:.5s}
-.gallery img:hover{transform:scale(1.025)}
+
+.section-title{
+text-align:center;
+margin-bottom:50px;
+}
+
+.section-title h2{
+font-size:57px;
+margin:12px 0;
+}
+
+.section-title p{
+color:var(--muted);
+font-size:12px;
+line-height:1.8;
+}
+
+.services{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:22px;
+}
+
+.service{
+padding:36px 28px;
+border:1px solid var(--line);
+background:var(--light);
+transition:.35s;
+}
+
+.service:hover{
+transform:translateY(-7px);
+box-shadow:0 15px 35px #49351b12;
+}
+
+.service h3{
+font-size:31px;
+margin:17px 0 12px;
+}
+
+.service p{
+font-size:12px;
+line-height:1.9;
+color:var(--muted);
+min-height:65px;
+}
+
+.price{
+font:500 29px 'Cormorant Garamond',serif;
+color:var(--gold);
+margin-top:20px;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px;
+}
+
+.gallery-item{
+overflow:hidden;
+height:350px;
+}
+
+.gallery img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:.6s;
+}
+
+.gallery img:hover{transform:scale(1.06)}
+
 .booking{background:#eae3d7}
-.booking-wrap{max-width:650px;margin:auto;background:#f9f6f0;padding:45px}
+
+.booking-wrap{
+max-width:650px;
+margin:auto;
+background:var(--light);
+padding:45px;
+}
+
 form{display:grid;gap:15px}
-input,select,textarea{width:100%;padding:16px;background:transparent;border:1px solid #d9cdbd;font:13px Manrope;color:var(--dark);outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--gold)}
-button:disabled{opacity:.35;cursor:not-allowed}
-.success{display:none;text-align:center;padding:30px}
-.success h3{font-size:38px}
-.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.review{padding:30px;border:1px solid #ded5c7;background:#faf8f3}
-.review p{font-size:13px;line-height:1.8;color:var(--muted)}
-.stars{color:var(--gold);letter-spacing:4px}
-.review-form{max-width:600px;margin:45px auto 0;display:grid;gap:12px}
-.faq{max-width:750px;margin:auto}
-details{border-bottom:1px solid #ded5c7;padding:20px 0}
-summary{cursor:pointer;font:25px 'Cormorant Garamond'}
-details p{font-size:13px;color:var(--muted);line-height:1.8}
-.contact{text-align:center;background:var(--dark);color:var(--cream)}
-.contact p{color:#c8b9a7;font-size:13px;line-height:2}
-footer{text-align:center;padding:25px;font-size:10px;letter-spacing:2px;color:var(--muted)}
-.reveal{animation:appear .9s ease both}
-@keyframes appear{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+
+input,select,textarea{
+width:100%;
+padding:16px;
+background:transparent;
+border:1px solid var(--line);
+font:13px Manrope,sans-serif;
+color:var(--dark);
+outline:none;
+border-radius:0;
+}
+
+input:focus,select:focus,textarea:focus{
+border-color:var(--gold);
+}
+
+.success{
+display:none;
+text-align:center;
+padding:30px;
+}
+
+.success h3{font-size:42px}
+
+.success-icon{
+font-size:48px;
+color:var(--gold);
+}
+
+.reviews{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+}
+
+.review{
+padding:30px;
+border:1px solid var(--line);
+background:var(--light);
+animation:appear .5s ease;
+}
+
+.review h3{
+font-size:27px;
+margin:12px 0;
+}
+
+.review p{
+font-size:12px;
+line-height:1.9;
+color:var(--muted);
+}
+
+.stars{
+color:var(--gold);
+letter-spacing:4px;
+font-size:17px;
+}
+
+.review-form{
+max-width:600px;
+margin:50px auto 0;
+display:grid;
+gap:15px;
+}
+
+.review-form h3{
+font-size:34px;
+margin:0;
+}
+
+.rating-label{
+font-size:12px;
+color:var(--muted);
+margin-bottom:10px;
+}
+
+.star-picker{
+display:flex;
+gap:10px;
+font-size:34px;
+color:var(--gold);
+cursor:pointer;
+}
+
+.star-picker span{transition:.2s}
+.star-picker span:hover{transform:scale(1.2)}
+
+.faq{
+max-width:750px;
+margin:auto;
+}
+
+details{
+border-bottom:1px solid var(--line);
+padding:22px 0;
+}
+
+summary{
+cursor:pointer;
+font:25px 'Cormorant Garamond',serif;
+list-style:none;
+display:flex;
+justify-content:space-between;
+}
+
+summary:after{
+content:"+";
+color:var(--gold);
+}
+
+details[open] summary:after{content:"−"}
+
+details p{
+font-size:12px;
+color:var(--muted);
+line-height:1.9;
+}
+
+.contact{
+text-align:center;
+background:var(--dark);
+color:var(--cream);
+}
+
+.contact h2{font-size:58px}
+.contact p{
+color:#c8b9a7;
+font-size:12px;
+line-height:2.2;
+}
+
+footer{
+text-align:center;
+padding:27px;
+font-size:10px;
+letter-spacing:2px;
+color:var(--muted);
+}
+
+.reveal{
+opacity:0;
+transform:translateY(25px);
+transition:opacity .8s,transform .8s;
+}
+
+.reveal.visible{
+opacity:1;
+transform:translateY(0);
+}
+
 @media(max-width:750px){
-header{padding:0 5%;height:70px}nav{gap:10px}nav a{font-size:9px}.logo{font-size:22px}
-.hero{grid-template-columns:1fr;padding:45px 7%;gap:30px}.hero-image{height:420px}
-section{padding:70px 7%}.services,.reviews,.gallery{grid-template-columns:1fr}
-.gallery img{height:320px}.booking-wrap{padding:25px}
+header{
+padding:0 5%;
+height:70px;
+}
+nav{gap:10px}
+nav a{font-size:8px;letter-spacing:.5px}
+.logo{font-size:22px;letter-spacing:2px}
+
+.hero{
+grid-template-columns:1fr;
+padding:45px 7%;
+gap:30px;
+}
+.hero-image{height:430px}
+
+section{padding:70px 7%}
+.services,.reviews,.gallery{grid-template-columns:1fr}
+.gallery-item{height:340px}
+.booking-wrap{padding:25px}
+.section-title h2{font-size:46px}
+.contact h2{font-size:45px}
 }
 </style>
 </head>
+
 <body>
+
 <header>
 <div class="logo">NAIL STUDIO</div>
 <nav>
 <a href="#services">Услуги</a>
 <a href="#gallery">Галерея</a>
 <a href="#booking">Запись</a>
+<a href="#reviews">Отзывы</a>
 </nav>
 </header>
 
 <main>
+
+<!-- ГЛАВНЫЙ ЭКРАН -->
 <div class="hero">
 <div class="reveal">
 <div class="eyebrow">Beauty · Elegance · Care</div>
 <h1>Красота<br>в каждой<br><i>детали.</i></h1>
-<p>Изысканный маникюр, внимание к деталям и атмосфера, в которую хочется возвращаться.</p>
+<p>
+Изысканный маникюр, внимание к деталям
+и атмосфера, в которую хочется возвращаться.
+Позвольте себе немного роскоши.
+</p>
 <a class="btn" href="#booking">Записаться</a>
 </div>
+
 <div class="hero-image">
 <img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=1100&q=85" alt="Элегантный маникюр">
 </div>
 </div>
 
+<!-- УСЛУГИ -->
 <section id="services">
-<div class="section-title">
+<div class="section-title reveal">
 <div class="eyebrow">Our services</div>
 <h2>Наши услуги</h2>
 <p>Уход, эстетика и безупречный результат.</p>
 </div>
+
 <div class="services">
-<div class="service"><div class="eyebrow">01 / Classic</div><h3>Маникюр</h3><p>Аккуратная обработка ногтей и уход за руками.</p><div class="price">1 000 ₽</div></div>
-<div class="service"><div class="eyebrow">02 / Signature</div><h3>Маникюр + покрытие</h3><p>Идеальная форма, бережный уход и стойкое покрытие.</p><div class="price">1 800 ₽</div></div>
-<div class="service"><div class="eyebrow">03 / Art</div><h3>Дизайн ногтей</h3><p>Индивидуальный дизайн для вашего особенного образа.</p><div class="price">2 200 ₽</div></div>
+<div class="service reveal">
+<div class="eyebrow">01 / Classic</div>
+<h3>Маникюр</h3>
+<p>Аккуратная обработка ногтей и бережный уход за руками.</p>
+<div class="price">1 000 ₽</div>
+</div>
+
+<div class="service reveal">
+<div class="eyebrow">02 / Signature</div>
+<h3>Маникюр + покрытие</h3>
+<p>Идеальная форма, уход и стойкое покрытие на каждый день.</p>
+<div class="price">1 800 ₽</div>
+</div>
+
+<div class="service reveal">
+<div class="eyebrow">03 / Art</div>
+<h3>Дизайн ногтей</h3>
+<p>Индивидуальный дизайн для вашего особенного образа.</p>
+<div class="price">2 200 ₽</div>
+</div>
 </div>
 </section>
 
+<!-- ГАЛЕРЕЯ -->
 <section id="gallery">
-<div class="section-title"><div class="eyebrow">Inspiration</div><h2>Галерея красоты</h2></div>
+<div class="section-title reveal">
+<div class="eyebrow">Inspiration</div>
+<h2>Галерея красоты</h2>
+<p>Маленькие детали создают большую красоту.</p>
+</div>
+
 <div class="gallery">
-<img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=700&q=85" alt="Маникюр">
-<img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=700&q=85" alt="Нежный маникюр">
-<img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=700&q=85" alt="Дизайн ногтей">
+<div class="gallery-item"><img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=700&q=85" alt="Маникюр"></div>
+<div class="gallery-item"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=700&q=85" alt="Нежный маникюр"></div>
+<div class="gallery-item"><img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=700&q=85" alt="Дизайн ногтей"></div>
 </div>
 </section>
 
+<!-- ЗАПИСЬ -->
 <section class="booking" id="booking">
-<div class="section-title"><div class="eyebrow">Appointment</div><h2>Время для себя</h2><p>Оставьте заявку, и мы будем рады вас видеть.</p></div>
+<div class="section-title reveal">
+<div class="eyebrow">Appointment</div>
+<h2>Время для себя</h2>
+<p>Выберите услугу и удобное время.</p>
+</div>
+
 <div class="booking-wrap">
 <form id="bookingForm">
 <input id="name" placeholder="Ваше имя" required>
 <input id="phone" type="tel" placeholder="Номер телефона" required>
+
 <select id="service" required>
 <option value="">Выберите услугу</option>
 <option>Маникюр — 1 000 ₽</option>
 <option>Маникюр + покрытие — 1 800 ₽</option>
 <option>Дизайн ногтей — 2 200 ₽</option>
 </select>
+
 <input id="date" type="date" required>
+
 <select id="time" required>
 <option value="">Удобное время</option>
-<option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>18:00</option>
+<option>10:00</option>
+<option>11:00</option>
+<option>12:00</option>
+<option>13:00</option>
+<option>14:00</option>
+<option>15:00</option>
+<option>16:00</option>
+<option>17:00</option>
+<option>18:00</option>
 </select>
+
 <button class="btn" id="bookingButton" disabled>Оставить заявку</button>
 </form>
-<div class="success" id="success"><div style="font-size:45px;color:#b49363">✓</div><h3>Вы записаны!</h3><p id="successText"></p><button class="btn" onclick="location.reload()">Вернуться</button></div>
+
+<div class="success" id="success">
+<div class="success-icon">✓</div>
+<h3>Вы записаны!</h3>
+<p id="successText"></p>
+<button class="btn" onclick="resetBooking()">Вернуться</button>
+</div>
 </div>
 </section>
 
+<!-- ОТЗЫВЫ -->
 <section id="reviews">
-<div class="section-title"><div class="eyebrow">Testimonials</div><h2>Отзывы гостей</h2></div>
+<div class="section-title reveal">
+<div class="eyebrow">Testimonials</div>
+<h2>Отзывы гостей</h2>
+<p>Нам важно каждое впечатление.</p>
+</div>
+
 <div class="reviews" id="reviewsList">
-<div class="review"><div class="stars">★★★★★</div><h3>Анна</h3><p>Очень уютная атмосфера и невероятно аккуратная работа. Обязательно вернусь!</p></div>
-<div class="review"><div class="stars">★★★★★</div><h3>Мария</h3><p>Всё очень красиво, нежно и со вкусом. Именно то, что я искала.</p></div>
-<div class="review"><div class="stars">★★★★★</div><h3>Екатерина</h3><p>Приятный сервис и прекрасный результат. Осталась в восторге!</p></div>
+<div class="review">
+<div class="stars">★★★★★</div>
+<h3>Анна</h3>
+<p>Очень уютная атмосфера и невероятно аккуратная работа. Обязательно вернусь!</p>
 </div>
+
+<div class="review">
+<div class="stars">★★★★★</div>
+<h3>Мария</h3>
+<p>Всё очень красиво, нежно и со вкусом. Именно то, что я искала.</p>
+</div>
+
+<div class="review">
+<div class="stars">★★★★★</div>
+<h3>Екатерина</h3>
+<p>Приятный сервис и прекрасный результат. Осталась в восторге!</p>
+</div>
+</div>
+
 <div class="review-form">
-<h3 style="font-size:30px">Оставить отзыв</h3>
+<h3>Оставить отзыв</h3>
+
 <input id="reviewName" placeholder="Ваше имя">
+
+<div>
+<div class="rating-label">Ваша оценка:</div>
+<div class="star-picker" id="starPicker">
+<span data-star="1">☆</span>
+<span data-star="2">☆</span>
+<span data-star="3">☆</span>
+<span data-star="4">☆</span>
+<span data-star="5">☆</span>
+</div>
+</div>
+
 <textarea id="reviewText" rows="3" placeholder="Поделитесь впечатлениями"></textarea>
-<button class="btn" id="reviewButton" disabled onclick="addReview()">Опубликовать отзыв</button>
+
+<button class="btn" id="reviewButton" disabled>Опубликовать отзыв</button>
 </div>
 </section>
 
+<!-- FAQ -->
 <section id="faq">
-<div class="section-title"><div class="eyebrow">Questions</div><h2>Частые вопросы</h2></div>
+<div class="section-title reveal">
+<div class="eyebrow">Questions</div>
+<h2>Частые вопросы</h2>
+</div>
+
 <div class="faq">
-<details><summary>Сколько длится процедура?</summary><p>В среднем от 1 до 2 часов, в зависимости от выбранной услуги.</p></details>
-<details><summary>Можно ли прийти с детьми?</summary><p>Да, если ребёнку будет комфортно находиться в салоне.</p></details>
-<details><summary>Нужно ли записываться заранее?</summary><p>Рекомендуем записываться заранее, чтобы выбрать удобное время.</p></details>
+<details>
+<summary>Сколько длится процедура?</summary>
+<p>В среднем от 1 до 2 часов, в зависимости от выбранной услуги.</p>
+</details>
+
+<details>
+<summary>Можно ли прийти с детьми?</summary>
+<p>Да, если ребёнку будет комфортно находиться в салоне.</p>
+</details>
+
+<details>
+<summary>Нужно ли записываться заранее?</summary>
+<p>Рекомендуем записываться заранее, чтобы выбрать удобное время.</p>
+</details>
 </div>
 </section>
 
+<!-- КОНТАКТЫ -->
 <section class="contact">
 <div class="eyebrow">Find us</div>
-<h2 style="font-size:55px">Будем рады встрече</h2>
-<p>Москва, ул. Лавандовая, 12<br>+7 (900) 000-00-00<br>Пн–Сб: 10:00–19:00<br>Воскресенье: выходной</p>
+<h2>Будем рады встрече</h2>
+<p>
+Москва, ул. Лавандовая, 12<br>
++7 (900) 000-00-00<br>
+Пн–Сб: 10:00–19:00<br>
+Воскресенье: выходной
+</p>
 </section>
+
 </main>
-<footer>NAIL STUDIO · BEAUTY IN EVERY DETAIL · DEMO WEBSITE</footer>
+
+<footer>
+NAIL STUDIO · BEAUTY IN EVERY DETAIL · DEMO WEBSITE
+</footer>
 
 <script>
-const fields=['name','phone','service','date','time'];
+// ЗАПИСЬ
+const bookingFields=['name','phone','service','date','time'];
 const bookingButton=document.getElementById('bookingButton');
-function checkBooking(){bookingButton.disabled=!fields.every(id=>document.getElementById(id).value.trim());}
-fields.forEach(id=>document.getElementById(id).addEventListener('input',checkBooking));
+
+function checkBooking(){
+bookingButton.disabled=!bookingFields.every(id=>
+document.getElementById(id).value.trim()
+);
+}
+
+bookingFields.forEach(id=>{
+document.getElementById(id).addEventListener('input',checkBooking);
+document.getElementById(id).addEventListener('change',checkBooking);
+});
+
 document.getElementById('date').min=new Date().toISOString().split('T')[0];
 
 document.getElementById('bookingForm').addEventListener('submit',function(e){
 e.preventDefault();
+
 const name=document.getElementById('name').value;
 const service=document.getElementById('service').value;
 const date=document.getElementById('date').value;
 const time=document.getElementById('time').value;
+
 this.style.display='none';
-document.getElementById('successText').textContent=name+', ваша демонстрационная заявка: '+service+', '+date+' в '+time+'.';
+
+document.getElementById('successText').textContent=
+name+', ваша демонстрационная заявка: '+service+', '+date+' в '+time+'.';
+
 document.getElementById('success').style.display='block';
 });
 
+function resetBooking(){
+document.getElementById('bookingForm').reset();
+document.getElementById('bookingForm').style.display='grid';
+document.getElementById('success').style.display='none';
+checkBooking();
+}
+
+// ОТЗЫВЫ И ЗВЁЗДЫ
 const reviewName=document.getElementById('reviewName');
 const reviewText=document.getElementById('reviewText');
 const reviewButton=document.getElementById('reviewButton');
-function checkReview(){reviewButton.disabled=!(reviewName.value.trim()&&reviewText.value.trim());}
+const starPicker=document.getElementById('starPicker');
+
+let selectedStars=0;
+
+function updateStars(){
+starPicker.querySelectorAll('span').forEach(star=>{
+star.textContent=Number(star.dataset.star)<=selectedStars?'★':'☆';
+});
+}
+
+starPicker.querySelectorAll('span').forEach(star=>{
+star.addEventListener('click',()=>{
+selectedStars=Number(star.dataset.star);
+updateStars();
+checkReview();
+});
+});
+
+function checkReview(){
+reviewButton.disabled=!(
+reviewName.value.trim() &&
+reviewText.value.trim() &&
+selectedStars>0
+);
+}
+
 reviewName.addEventListener('input',checkReview);
 reviewText.addEventListener('input',checkReview);
+
+function renderReview(name,text,rating){
+const card=document.createElement('div');
+card.className='review';
+
+const stars=document.createElement('div');
+stars.className='stars';
+stars.textContent='★'.repeat(rating)+'☆'.repeat(5-rating);
+
+const title=document.createElement('h3');
+title.textContent=name;
+
+const paragraph=document.createElement('p');
+paragraph.textContent=text;
+
+card.append(stars,title,paragraph);
+document.getElementById('reviewsList').append(card);
+}
+
 function addReview(){
 const name=reviewName.value.trim();
 const text=reviewText.value.trim();
-if(!name||!text)return;
-const card=document.createElement('div');
-card.className='review';
-const stars=document.createElement('div');stars.className='stars';stars.textContent='★★★★★';
-const title=document.createElement('h3');title.textContent=name;
-const paragraph=document.createElement('p');paragraph.textContent=text;
-card.append(stars,title,paragraph);
-document.getElementById('reviewsList').append(card);
-reviewName.value='';reviewText.value='';checkReview();
+
+if(!name||!text||selectedStars===0)return;
+
+renderReview(name,text,selectedStars);
+
+try{
+const saved=JSON.parse(localStorage.getItem('nailStudioReviews')||'[]');
+saved.push({name,text,rating:selectedStars});
+localStorage.setItem('nailStudioReviews',JSON.stringify(saved));
+}catch(e){}
+
+reviewName.value='';
+reviewText.value='';
+selectedStars=0;
+updateStars();
+checkReview();
 }
+
+reviewButton.addEventListener('click',addReview);
+
+// ВОССТАНОВЛЕНИЕ СОХРАНЁННЫХ ОТЗЫВОВ
+try{
+const saved=JSON.parse(localStorage.getItem('nailStudioReviews')||'[]');
+saved.forEach(review=>{
+if(review.name&&review.text&&review.rating>=1&&review.rating<=5){
+renderReview(review.name,review.text,review.rating);
+}
+});
+}catch(e){}
+
+// АНИМАЦИЯ ПРИ ПРОКРУТКЕ
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('visible');
+observer.unobserve(entry.target);
+}
+});
+},{threshold:0.12});
+
+document.querySelectorAll('.reveal').forEach(el=>{
+observer.observe(el);
+});
 </script>
+
 </body>
 </html>
+
+ 
