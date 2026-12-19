@@ -4,15 +4,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NAIL STUDIO — Маникюр</title>
+<title>NAIL STUDIO</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:#fbf8f5;color:#443b39;font-family:Manrope,sans-serif}
 header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;background:#fffaf7;position:sticky;top:0;z-index:5}
-.logo{font-family:'Playfair Display';font-size:25px;letter-spacing:2px;color:#8f6262}
-nav a{margin-left:20px;text-decoration:none;color:#665654;font-size:13px}
+.logo{font:600 25px 'Playfair Display';letter-spacing:2px;color:#8f6262}
+nav a{margin-left:17px;text-decoration:none;color:#665654;font-size:13px}
 .hero{text-align:center;padding:95px 20px 105px;background:linear-gradient(120deg,#f3e5e0,#f9f2ed)}
 .hero h1{font:600 58px 'Playfair Display';margin:0;color:#795858}
 .hero p{max-width:520px;margin:20px auto;color:#806d68;line-height:1.8}
@@ -23,7 +23,7 @@ nav a{margin-left:20px;text-decoration:none;color:#665654;font-size:13px}
 .subtitle{color:#927e78;font-size:13px;margin-bottom:35px}
 .services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1000px;margin:auto}
 .service{background:white;padding:30px 20px;border-radius:10px;border:1px solid #f0e5e1}
-.service .symbol{font-size:30px}
+.symbol{font-size:30px}
 .service h3{font:600 22px 'Playfair Display';color:#795858}
 .service p{font-size:13px;color:#927e78;line-height:1.7}
 .price{font-weight:700;color:#9b7070;font-size:18px}
@@ -32,10 +32,16 @@ nav a{margin-left:20px;text-decoration:none;color:#665654;font-size:13px}
 label{display:block;font-size:12px;font-weight:700;margin:17px 0 7px;color:#715d59}
 input,select,textarea{width:100%;padding:14px;border:1px solid #eadbd5;border-radius:6px;background:#fffdfc;font:14px Manrope;color:#443b39}
 textarea{resize:vertical;min-height:100px}
-.form button{width:100%;margin-top:22px}
+.form button,.review-form button{width:100%;margin-top:22px}
 .action-btn{background:#d9c4c1;color:white;border:0;cursor:not-allowed;opacity:.85;transition:.25s}
 .action-btn.ready{background:#a47777;cursor:pointer;opacity:1;box-shadow:0 5px 15px #a4777730}
-.message{font-size:13px;text-align:center;margin-top:15px;color:#8c6969}
+.message{font-size:13px;text-align:center;margin-top:15px;color:#8c6969;line-height:1.7}
+.success{display:none;max-width:570px;margin:25px auto 0;background:white;border-radius:12px;padding:35px;text-align:center;border:1px solid #e8d8d1}
+.success.show{display:block;animation:appear .35s ease}
+.check{width:65px;height:65px;border-radius:50%;background:#edf5ed;color:#628c67;font-size:38px;display:grid;place-items:center;margin:0 auto 18px}
+.success h3{font:600 27px 'Playfair Display';color:#795858;margin:0 0 10px}
+.success p{font-size:13px;color:#806d68;line-height:1.8}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1000px;margin:35px auto}
 .review{background:white;border:1px solid #f0e5e1;padding:25px;border-radius:10px;text-align:left}
 .review h3{font:600 19px 'Playfair Display';color:#795858;margin:0 0 8px}
@@ -54,7 +60,7 @@ textarea{resize:vertical;min-height:100px}
 footer{text-align:center;padding:30px;background:#735858;color:#fff4ef;font-size:12px}
 @media(max-width:650px){
 header{padding:18px 5%;flex-wrap:wrap;gap:12px}
-nav a{margin-left:10px;font-size:11px}
+nav a{margin-left:9px;font-size:11px}
 .hero{padding:75px 18px}
 .hero h1{font-size:43px}
 .section{padding:55px 5%}
@@ -136,8 +142,16 @@ nav a{margin-left:10px;font-size:11px}
 <button class="btn action-btn" id="bookingBtn" disabled>Заполните все поля</button>
 <p class="message" id="bookingMessage"></p>
 </form>
+
+<div class="success" id="bookingSuccess">
+<div class="check">✓</div>
+<h3>Вы успешно записались!</h3>
+<p id="successDetails"></p>
+<p>Спасибо, что выбрали NAIL STUDIO ♡</p>
+</div>
 </section>
 
+<!-- ОТЗЫВЫ ИДУТ ПЕРЕД FAQ -->
 <section class="section" id="reviews">
 <h2 class="section-title">Отзывы клиентов</h2>
 <p class="subtitle">Нам приятно, когда вы делитесь впечатлениями</p>
@@ -221,7 +235,6 @@ NAIL STUDIO © 2026<br><br>Красота начинается с заботы �
 <script>
 const bookingForm=document.getElementById('bookingForm');
 const bookingBtn=document.getElementById('bookingBtn');
-const bookingMessage=document.getElementById('bookingMessage');
 const bookingFields=bookingForm.querySelectorAll('input,select');
 
 function updateBookingButton(){
@@ -230,6 +243,7 @@ bookingBtn.disabled=!valid;
 bookingBtn.classList.toggle('ready',valid);
 bookingBtn.textContent=valid?'Оставить заявку':'Заполните все поля';
 }
+
 bookingFields.forEach(el=>{
 el.addEventListener('input',updateBookingButton);
 el.addEventListener('change',updateBookingButton);
@@ -238,14 +252,24 @@ el.addEventListener('change',updateBookingButton);
 bookingForm.addEventListener('submit',function(e){
 e.preventDefault();
 if(!bookingForm.checkValidity())return;
-bookingMessage.textContent='Спасибо! Ваша демонстрационная заявка заполнена. Это пример сайта — запись пока не отправляется в салон.';
-bookingForm.reset();
-updateBookingButton();
+
+const name=document.getElementById('name').value;
+const phone=document.getElementById('phone').value;
+const service=document.getElementById('service').value;
+const date=document.getElementById('date').value;
+const time=document.getElementById('time').value;
+
+document.getElementById('successDetails').textContent=
+name+', ваша демонстрационная заявка: '+service+
+'. Дата: '+date+'. Время: '+time+
+'. Телефон: '+phone+'.';
+
+bookingForm.style.display='none';
+document.getElementById('bookingSuccess').classList.add('show');
 });
 
 const reviewForm=document.getElementById('reviewForm');
 const reviewBtn=document.getElementById('reviewBtn');
-const reviewMessage=document.getElementById('reviewMessage');
 const reviewFields=reviewForm.querySelectorAll('input,select,textarea');
 
 function updateReviewButton(){
@@ -254,17 +278,11 @@ reviewBtn.disabled=!valid;
 reviewBtn.classList.toggle('ready',valid);
 reviewBtn.textContent=valid?'Опубликовать отзыв':'Заполните все поля';
 }
+
 reviewFields.forEach(el=>{
 el.addEventListener('input',updateReviewButton);
 el.addEventListener('change',updateReviewButton);
 });
-
-function loadReviews(){
-try{
-const saved=JSON.parse(localStorage.getItem('nailStudioReviews')||'[]');
-saved.forEach(addReviewToPage);
-}catch(e){}
-}
 
 function addReviewToPage(review){
 const card=document.createElement('div');
@@ -280,22 +298,33 @@ card.append(heading,stars,paragraph);
 document.getElementById('reviewsList').appendChild(card);
 }
 
+function loadReviews(){
+try{
+const saved=JSON.parse(localStorage.getItem('nailStudioReviews')||'[]');
+saved.forEach(addReviewToPage);
+}catch(e){}
+}
+
 reviewForm.addEventListener('submit',function(e){
 e.preventDefault();
 if(!reviewForm.checkValidity())return;
+
 const review={
 name:document.getElementById('reviewName').value.trim(),
 rating:Number(document.getElementById('rating').value),
 text:document.getElementById('reviewText').value.trim()
 };
+
 if(!review.name||!review.text)return;
+
 addReviewToPage(review);
 try{
 const saved=JSON.parse(localStorage.getItem('nailStudioReviews')||'[]');
 saved.push(review);
 localStorage.setItem('nailStudioReviews',JSON.stringify(saved));
 }catch(e){}
-reviewMessage.textContent='Спасибо за ваш отзыв!';
+
+document.getElementById('reviewMessage').textContent='Спасибо за ваш отзыв!';
 reviewForm.reset();
 updateReviewButton();
 });
@@ -303,6 +332,7 @@ updateReviewButton();
 const today=new Date();
 const localDate=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().split('T')[0];
 document.getElementById('date').min=localDate;
+
 loadReviews();
 </script>
 </body>
